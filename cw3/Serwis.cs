@@ -19,4 +19,21 @@ public class Serwis
             return;
         }
     }
+
+    public void Return(Person person, Borrowed borrowed, int days)
+    {
+        Console.WriteLine($"{person.name} wants to return {borrowed.name}");
+        if (borrowed.isBorrowed && days <= returnTerm)
+        {
+            Console.WriteLine($"{person.name} returned {borrowed.name}");
+        }
+
+        if (days > returnTerm)
+        {
+            int count = days - returnTerm;
+            double toPay = count * penalty;
+            
+            Console.WriteLine($"{person.name} has to pay {toPay} for returning {borrowed.name} too late");
+        }
+    }
 }
