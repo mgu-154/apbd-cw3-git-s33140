@@ -1,6 +1,6 @@
 namespace cw3;
 
-public class Person
+public abstract class Person
 {
     public string name { get; set; }
     public int age { get; set; }
@@ -11,8 +11,12 @@ public class Person
         this.name = name;
         this.age = age;
         this.gender = gender;
+        BorrowedItems = new List<Borrowed>();
     }
-
+    
+    public List<Borrowed> BorrowedItems { get; set; }
+    
+    public abstract int limit {get;}
     public override string ToString()
     {
         return $"Name: {name}, Age: {age}, Gender: {gender}";

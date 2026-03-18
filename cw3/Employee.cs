@@ -10,7 +10,9 @@ public class Employee : Person
         this.job = name;
         this.isRemote = isRemote;
     }
-    
+
+    public override int limit => 5;
+
     public override string ToString()
     {
         return $"{base.ToString()}, job: {job}, isRemote: {isRemote}";
