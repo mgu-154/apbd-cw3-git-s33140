@@ -18,6 +18,9 @@ public class Serwis
             Console.WriteLine($"Person {person.name} is unable to borrow {borrowed.name}, because has already borrowed {person.limit} items");
             return;
         }
+        
+        borrowed.isBorrowed = true;
+        person.BorrowedItems.Add(borrowed);
     }
 
     public void Return(Person person, Borrowed borrowed, int days)
