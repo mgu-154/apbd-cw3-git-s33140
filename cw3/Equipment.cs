@@ -2,6 +2,8 @@ namespace cw3;
 
 public class Equipment : Borrowed
 {
+    public static int countId = 0;
+    public int id { get; set; }
     public string name { get; set; }
     public double price { get; set; }
     
@@ -11,6 +13,8 @@ public class Equipment : Borrowed
     
     public Equipment(string name, double price)
     {
+        countId++;
+        id = countId;
         this.name = name;
         this.price = price;
         isBorrowed = false;
