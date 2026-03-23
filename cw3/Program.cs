@@ -16,6 +16,8 @@ public class Program
             Console.WriteLine("2 - Add new item to the magazine");
             Console.WriteLine("3 - Show list of clients");
             Console.WriteLine("4 - Show available equipment");
+            Console.WriteLine("5 - Borrow equipment");
+            Console.WriteLine("6 - Return equipment");
             Console.WriteLine("0 - Close");
             Console.WriteLine("==================================");
             Console.Write("Enter your choice: ");
@@ -103,6 +105,73 @@ public class Program
                 case "4":
                     if (equipments.Count == 0) Console.WriteLine("List of equipment is empty.");
                     foreach (Equipment equipment in equipments) Console.WriteLine(equipment.ToString());
+                    break;
+                case "5":
+                    if (persons.Count == 0 || equipments.Count == 0)
+                    {
+                        Console.WriteLine("Add person or equipment to the list.");
+                        break;
+                    }
+                    Console.WriteLine("Select person by index:");
+                    for (int i = 0; i < persons.Count; i++) 
+                    {
+                        Console.WriteLine($"{i}. {persons[i]}");
+                    }
+                    Console.WriteLine("Person index:");
+                    int index1 = int.Parse(Console.ReadLine());
+                    
+                    Console.WriteLine("Select equipment by index:");
+                    for (int i = 0; i < equipments.Count; i++) 
+                    {
+                        Console.WriteLine($"{i}. {equipments[i]}");
+                    }
+                    Console.WriteLine("Equipment index:");
+                    int index2 = int.Parse(Console.ReadLine());
+                    
+                    Console.WriteLine("Enter borrowing date: ");
+                    DateTime borrowDate = DateTime.Parse(Console.ReadLine());
+                    
+                    serwis.Borrow(persons[index1], equipments[index2], borrowDate,  borrowDate.AddDays(14));
+                    break;
+                case "6":
+                    if (persons.Count == 0)
+                    {
+                        Console.WriteLine("List of persons is empty.");
+                        break;
+                    }
+                    
+                    Console.WriteLine("Select person by index:");
+                    for (int i = 0; i < persons.Count; i++) 
+                    {
+                        Console.WriteLine($"{i}. {persons[i]}");
+                    }
+                    Console.WriteLine("Person index:");
+                    int returnIndex = int.Parse(Console.ReadLine());
+
+                    if (persons[returnIndex].BorrowedItems.Count == 0)
+                    {
+                        Console.WriteLine("Nothing is borrowed.");
+                        break;
+                    }
+                    
+                    Console.WriteLine($"Select item to return from {persons[returnIndex].name} list: ");
+                    for (int i = 0; i < persons[returnIndex].BorrowedItems.Count; i++)
+                    {
+                        Console.WriteLine($"{i}. {persons[returnIndex].BorrowedItems[i]}");
+                    }
+
+                    Console.WriteLine("Item number: ");
+                    int itemNumber = int.Parse(Console.ReadLine());
+                    Console.WriteLine("Enter return date: ");
+                    DateTime returnDate = DateTime.Parse(Console.ReadLine());
+                    
+                    Borrowed itemToReturn  = persons[returnIndex].BorrowedItems[itemNumber];
+                    int daysKept = (returnDate - itemToReturn.dataOd).Days;
+                    
+                    if (daysKept < 0) daysKept = 0;
+                    
+                    serwis.Return(persons[returnIndex], itemToReturn, daysKept);
+                    
                     break;
             }
         }
