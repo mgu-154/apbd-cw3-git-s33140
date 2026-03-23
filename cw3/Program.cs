@@ -33,20 +33,20 @@ public class Program
             switch (input)
             {
                 case "1":
-                    Console.WriteLine("Which type of client do you want to add? (1 - student, 2 - employee): ");
+                    Console.Write("Which type of client do you want to add? (1 - student, 2 - employee): ");
                     string type = Console.ReadLine();
-                    Console.WriteLine("Enter name: ");
+                    Console.Write("Enter name: ");
                     string name = Console.ReadLine();
-                    Console.WriteLine("Enter age: ");
+                    Console.Write("Enter age: ");
                     int age = int.Parse(Console.ReadLine());
-                    Console.WriteLine("Enter gender: ");
+                    Console.Write("Enter gender: ");
                     string gender = Console.ReadLine();
 
                     if (type == "1" || type == "student")
                     {
-                        Console.WriteLine("Enter id: ");
+                        Console.Write("Enter id: ");
                         string id = Console.ReadLine();
-                        Console.WriteLine("Enter year: ");
+                        Console.Write("Enter year: ");
                         int year = int.Parse(Console.ReadLine());
 
                         persons.Add(new Student(name, age, gender, id, year));
@@ -54,9 +54,9 @@ public class Program
                     }
                     else if (type == "2" || type == "employee")
                     {
-                        Console.WriteLine($"Is {name} working remotely? (true, false): ");
+                        Console.Write($"Is {name} working remotely? (true, false): ");
                         bool isRemote = bool.Parse(Console.ReadLine());
-                        Console.WriteLine("Enter job: ");
+                        Console.Write("Enter job: ");
                         string job = Console.ReadLine();
 
                         persons.Add(new Employee(name, age, gender, isRemote, job));
@@ -68,29 +68,32 @@ public class Program
 
                     break;
                 case "2":
-                    Console.WriteLine("Enter type of item (laptop, camera, projector): ");
+                    Console.Write("Enter type of item (laptop, camera, projector): ");
                     string item = Console.ReadLine();
-                    Console.WriteLine("Enter name: ");
+                    Console.Write("Enter name: ");
                     string itemName = Console.ReadLine();
-                    Console.WriteLine("Enter price: ");
+                    Console.Write("Enter price: ");
                     int price = int.Parse(Console.ReadLine());
 
                     switch (item)
                     {
                         case "laptop":
-                            Console.WriteLine("Does your laptop have a touch screen? (true, false): ");
+                            Console.Write("Does your laptop have a touch screen? (true, false): ");
                             bool isTouch = bool.Parse(Console.ReadLine());
                             equipments.Add(new Laptop(itemName, price, isTouch));
+                            Console.WriteLine("Laptop added successfully.");
                             break;
                         case "camera":
-                            Console.WriteLine("What is the main usage of your camera? : ");
+                            Console.Write("What is the main usage of your camera? : ");
                             string usage = Console.ReadLine();
                             equipments.Add(new Camera(itemName, price, usage));
+                            Console.WriteLine("Camera added successfully.");
                             break;
                         case "projector":
                             Console.WriteLine("What is the type of your projector? : ");
                             string projType = Console.ReadLine();
                             equipments.Add(new Projector(itemName, price, projType));
+                            Console.WriteLine("Projector added successfully");
                             break;
                         default:
                             Console.WriteLine("Invalid input. Try again.");
@@ -112,23 +115,23 @@ public class Program
                         Console.WriteLine("Add person or equipment to the list.");
                         break;
                     }
-                    Console.WriteLine("Select person by index:");
+                    Console.WriteLine("Select person by index: ");
                     for (int i = 0; i < persons.Count; i++) 
                     {
                         Console.WriteLine($"{i}. {persons[i]}");
                     }
-                    Console.WriteLine("Person index:");
+                    Console.Write("Person index: ");
                     int index1 = int.Parse(Console.ReadLine());
                     
-                    Console.WriteLine("Select equipment by index:");
+                    Console.WriteLine("Select equipment by index: ");
                     for (int i = 0; i < equipments.Count; i++) 
                     {
                         Console.WriteLine($"{i}. {equipments[i]}");
                     }
-                    Console.WriteLine("Equipment index:");
+                    Console.Write("Equipment index:");
                     int index2 = int.Parse(Console.ReadLine());
                     
-                    Console.WriteLine("Enter borrowing date: ");
+                    Console.Write("Enter borrowing date: ");
                     DateTime borrowDate = DateTime.Parse(Console.ReadLine());
                     
                     serwis.Borrow(persons[index1], equipments[index2], borrowDate,  borrowDate.AddDays(14));
@@ -140,12 +143,12 @@ public class Program
                         break;
                     }
                     
-                    Console.WriteLine("Select person by index:");
+                    Console.WriteLine("Select person by index: ");
                     for (int i = 0; i < persons.Count; i++) 
                     {
                         Console.WriteLine($"{i}. {persons[i]}");
                     }
-                    Console.WriteLine("Person index:");
+                    Console.Write("Person index:");
                     int returnIndex = int.Parse(Console.ReadLine());
 
                     if (persons[returnIndex].BorrowedItems.Count == 0)
@@ -160,9 +163,9 @@ public class Program
                         Console.WriteLine($"{i}. {persons[returnIndex].BorrowedItems[i]}");
                     }
 
-                    Console.WriteLine("Item number: ");
+                    Console.Write("Item number: ");
                     int itemNumber = int.Parse(Console.ReadLine());
-                    Console.WriteLine("Enter return date: ");
+                    Console.Write("Enter return date: ");
                     DateTime returnDate = DateTime.Parse(Console.ReadLine());
                     
                     Borrowed itemToReturn  = persons[returnIndex].BorrowedItems[itemNumber];
