@@ -1,2 +1,111 @@
-﻿Console.WriteLine("Hello, World!");
+﻿namespace cw3;
+
+public class Program
+{ 
+    static void Main(string[] args)
+    {   
+        Serwis serwis = new Serwis();
+        List<Person> persons = new List<Person>();
+        List<Equipment> equipments = new List<Equipment>();
+        while (true)
+        {
+            Console.WriteLine("\n==================================");
+            Console.WriteLine("Serwis");
+            Console.WriteLine("==================================");
+            Console.WriteLine("1 - Add new person");
+            Console.WriteLine("2 - Add new item to the magazine");
+            Console.WriteLine("3 - Show list of clients");
+            Console.WriteLine("4 - Show available equipment");
+            Console.WriteLine("0 - Close");
+            Console.WriteLine("==================================");
+            Console.Write("Enter your choice: ");
+            
+            String input = Console.ReadLine();
+
+            if (input == "0")
+            {
+                Console.WriteLine("Closing.");
+                break;
+            }
+            
+            switch (input)
+            {
+                case "1":
+                    Console.WriteLine("Which type of client do you want to add? (1 - student, 2 - employee): ");
+                    string type = Console.ReadLine();
+                    Console.WriteLine("Enter name: ");
+                    string name = Console.ReadLine();
+                    Console.WriteLine("Enter age: ");
+                    int age = int.Parse(Console.ReadLine());
+                    Console.WriteLine("Enter gender: ");
+                    string gender = Console.ReadLine();
+
+                    if (type == "1" || type == "student")
+                    {
+                        Console.WriteLine("Enter id: ");
+                        string id = Console.ReadLine();
+                        Console.WriteLine("Enter year: ");
+                        int year = int.Parse(Console.ReadLine());
+
+                        persons.Add(new Student(name, age, gender, id, year));
+                        Console.WriteLine("Student added successfully.");
+                    }
+                    else if (type == "2" || type == "employee")
+                    {
+                        Console.WriteLine($"Is {name} working remotely? (true, false): ");
+                        bool isRemote = bool.Parse(Console.ReadLine());
+                        Console.WriteLine("Enter job: ");
+                        string job = Console.ReadLine();
+
+                        persons.Add(new Employee(name, age, gender, isRemote, job));
+                        Console.WriteLine("Employee added successfully.");
+
+                    }
+                    else
+                        Console.WriteLine("Invalid input. Try again.");
+
+                    break;
+                case "2":
+                    Console.WriteLine("Enter type of item (laptop, camera, projector): ");
+                    string item = Console.ReadLine();
+                    Console.WriteLine("Enter name: ");
+                    string itemName = Console.ReadLine();
+                    Console.WriteLine("Enter price: ");
+                    int price = int.Parse(Console.ReadLine());
+
+                    switch (item)
+                    {
+                        case "laptop":
+                            Console.WriteLine("Does your laptop have a touch screen? (true, false): ");
+                            bool isTouch = bool.Parse(Console.ReadLine());
+                            equipments.Add(new Laptop(itemName, price, isTouch));
+                            break;
+                        case "camera":
+                            Console.WriteLine("What is the main usage of your camera? : ");
+                            string usage = Console.ReadLine();
+                            equipments.Add(new Camera(itemName, price, usage));
+                            break;
+                        case "projector":
+                            Console.WriteLine("What is the type of your projector? : ");
+                            string projType = Console.ReadLine();
+                            equipments.Add(new Projector(itemName, price, projType));
+                            break;
+                        default:
+                            Console.WriteLine("Invalid input. Try again.");
+                            break;
+                    }
+
+                    break;
+                case "3":
+                    if (persons.Count == 0) Console.WriteLine("List of persons is empty.");
+                    foreach (Person person in persons) Console.WriteLine(person.ToString());
+                    break;
+                case "4":
+                    if (equipments.Count == 0) Console.WriteLine("List of equipment is empty.");
+                    foreach (Equipment equipment in equipments) Console.WriteLine(equipment.ToString());
+                    break;
+            }
+        }
+    }
+}
 
