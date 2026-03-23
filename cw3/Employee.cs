@@ -5,9 +5,9 @@ public class Employee : Person
     public string job { get; set; }
     public bool isRemote { get; set; }
 
-    public Employee(string name, int age, string gender, bool isRemote) : base(name, age, gender)
+    public Employee(string name, int age, string gender, bool isRemote, string job) : base(name, age, gender)
     {
-        this.job = name;
+        this.job = job;
         this.isRemote = isRemote;
     }
 
