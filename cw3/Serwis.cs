@@ -12,6 +12,10 @@ public class Serwis
             Console.WriteLine($"{borrowed.name} is already borrowed");
             return;
         }
+        else
+        {
+            Console.WriteLine($"{borrowed.name} has been borrowed by {person.name}");
+        }
 
         if (person.BorrowedItems.Count >= person.limit)
         {
