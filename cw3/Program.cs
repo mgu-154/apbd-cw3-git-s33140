@@ -10,7 +10,7 @@ public class Program
         while (true)
         {
             Console.WriteLine("\n==================================");
-            Console.WriteLine("Serwis");
+            Console.WriteLine("Service");
             Console.WriteLine("==================================");
             Console.WriteLine("1 - Add new person");
             Console.WriteLine("2 - Add new item to the magazine");
@@ -118,7 +118,7 @@ public class Program
                     Console.WriteLine("Select person by index: ");
                     for (int i = 0; i < persons.Count; i++) 
                     {
-                        Console.WriteLine($"{i}. {persons[i]}");
+                        Console.WriteLine($"{i + 1}. {persons[i]}");
                     }
                     Console.Write("Person index: ");
                     int index1 = int.Parse(Console.ReadLine());
@@ -126,7 +126,7 @@ public class Program
                     Console.WriteLine("Select equipment by index: ");
                     for (int i = 0; i < equipments.Count; i++) 
                     {
-                        Console.WriteLine($"{i}. {equipments[i]}");
+                        Console.WriteLine($"{i + 1}. {equipments[i]}");
                     }
                     Console.Write("Equipment index:");
                     int index2 = int.Parse(Console.ReadLine());
@@ -160,7 +160,7 @@ public class Program
                     Console.WriteLine($"Select item to return from {persons[returnIndex].name} list: ");
                     for (int i = 0; i < persons[returnIndex].BorrowedItems.Count; i++)
                     {
-                        Console.WriteLine($"{i}. {persons[returnIndex].BorrowedItems[i]}");
+                        Console.WriteLine($"{i + 1}. {persons[returnIndex].BorrowedItems[i]}");
                     }
 
                     Console.Write("Item number: ");
